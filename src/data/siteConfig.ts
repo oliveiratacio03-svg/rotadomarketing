@@ -73,7 +73,7 @@ export const REVIEWS_CATALOG: ReviewCatalogItem[] = [
     model: 'Criação de canais pessoais e canais dark',
     investmentType: 'Foco em tráfego orgânico',
     summary:
-      'Review editorial do treinamento de Lucas com mais de 50 aulas em 6 módulos, bônus de edição para canais dark, comparação de preços encontrados na web e limites reais.',
+      'Review editorial do treinamento de Lucas com mais de 50 aulas em 6 módulos, bônus de edição para canais dark, investimento de R$ 397,00 (ou 12x de R$ 41,06) e limites reais.',
     badge: 'YouTube • 6 Módulos',
     accent: 'red',
     image: '/images/kratos-youtube.png',

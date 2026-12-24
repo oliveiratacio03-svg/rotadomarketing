@@ -95,7 +95,7 @@ export const COMMUNITY_COMMENTS: CommunityCommentCapture[] = [
 export const SITE_META = {
   title: 'Curso YouTube Sem Mimimi vale a pena? Análise completa',
   description:
-    'Veja o que está incluído no curso YouTube Sem Mimimi, os 6 módulos, bônus, preços diferentes na internet, garantia de 7 dias e se vale a pena comprar.',
+    'Veja o que está incluído no curso YouTube Sem Mimimi, os 6 módulos, bônus, investimento de R$ 397,00 (ou 12x de R$ 41,06), garantia de 7 dias e se vale a pena comprar.',
   productName: 'Curso YouTube Sem Mimimi',
   creator: 'Lucas',
   company: 'LSR Entretenimento Digital Ltda',
@@ -123,9 +123,9 @@ export const QUICK_FACTS: QuickFact[] = [
     detail: 'Acesso vitalício anunciado, PDFs, pack de edição sem copyright e análise semanal de canal.',
   },
   {
-    label: 'Faixa de preço',
-    value: 'R$ 259,90 a R$ 397,00',
-    detail: 'Valores observados em domínios diferentes. O valor válido é sempre o do checkout da Kiwify.',
+    label: 'Investimento',
+    value: 'R$ 397,00 à vista',
+    detail: 'Ou em até 12x de R$ 41,06 no checkout oficial da Kiwify.',
   },
   {
     label: 'Garantia',
@@ -251,33 +251,11 @@ export const BONUS_ITEMS: BonusItem[] = [
   },
 ];
 
-export interface PriceObservation {
-  domain: string;
-  cashPrice: string;
-  installmentPrice: string;
-  note: string;
-}
-
-export const PRICE_OBSERVATIONS: PriceObservation[] = [
-  {
-    domain: 'youtube-sem-mimimi.com',
-    cashPrice: 'R$ 259,90',
-    installmentPrice: '12x de R$ 26,88',
-    note: 'Menor valor observado entre as páginas públicas analisadas.',
-  },
-  {
-    domain: 'youtubesemmimimi.online',
-    cashPrice: 'R$ 279,95',
-    installmentPrice: '12x de R$ 26,09',
-    note: 'Faixa intermediária com condição de parcelamento distinta.',
-  },
-  {
-    domain: 'youtubesemmimimi.com.br',
-    cashPrice: 'R$ 397,00',
-    installmentPrice: '12x de R$ 41,06',
-    note: 'Maior preço listado em páginas de venda encontradas na web.',
-  },
-];
+export const PRICE_OFFICIAL = {
+  cashPrice: 'R$ 397,00',
+  installmentPrice: '12x de R$ 41,06',
+  guarantee: '7 dias na Kiwify',
+};
 
 export interface EvaluationRow {
   criterion: string;
@@ -303,7 +281,7 @@ export const EVALUATION_ROWS: EvaluationRow[] = [
   {
     criterion: 'Investimento',
     observation:
-      'Varia entre R$ 259,90 e R$ 397,00 à vista conforme a página de venda consultada. O valor válido é sempre o exibido no checkout oficial da Kiwify.',
+      'R$ 397,00 à vista ou em até 12x de R$ 41,06 pelo checkout oficial da Kiwify.',
   },
   {
     criterion: 'Garantia',
@@ -355,7 +333,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'Qual é o preço oficial do YouTube Sem Mimimi?',
     answer:
-      'Páginas diferentes na internet exibem valores distintos: R$ 259,90 à vista (ou 12x de R$ 26,88) em youtube-sem-mimimi.com, R$ 279,95 à vista (ou 12x de R$ 26,09) em youtubesemmimimi.online e R$ 397,00 à vista (ou 12x de R$ 41,06) em youtubesemmimimi.com.br. Por isso, o preço oficial válido no momento da compra é sempre o exibido no checkout oficial da Kiwify.',
+      'O investimento oficial do curso YouTube Sem Mimimi é de R$ 397,00 à vista ou em até 12x de R$ 41,06, com pagamento processado exclusivamente pelo checkout oficial da Kiwify.',
   },
   {
     question: 'Ensina a criar canais dark (sem aparecer)?',
