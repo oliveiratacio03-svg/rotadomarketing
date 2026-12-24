@@ -1,0 +1,137 @@
+---
+import { AFFILIATE_URL, BRAND_VISUAL, QUICK_FACTS, SITE_META } from '../data/courseData';
+---
+
+<section
+  id="topo"
+  class="relative overflow-hidden border-b border-white/[0.08] pt-12 pb-16 sm:pt-16 sm:pb-24"
+>
+  <div class="hero-glow pointer-events-none absolute inset-0" aria-hidden="true"></div>
+  <div class="cinema-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
+
+  <div class="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+      <div class="lg:col-span-7">
+        <div
+          class="mb-6 inline-flex items-center gap-2 rounded-full border border-[#F59E0B]/30 bg-[#F59E0B]/10 px-3.5 py-1.5 text-xs font-medium tracking-wide text-[#FBBF24]"
+        >
+          <span class="h-1.5 w-1.5 rounded-full bg-[#F59E0B]" aria-hidden="true"></span>
+          <span>{SITE_META.updatedLabel}</span>
+        </div>
+
+        <h1
+          class="font-display text-3xl font-extrabold leading-[1.12] tracking-tight text-[#F4F4F5] sm:text-5xl lg:text-[3.1rem]"
+        >
+          Curso YouTube Sem Mimimi vale a pena? Análise do conteúdo, módulos e proposta
+        </h1>
+
+        <p class="mt-6 max-w-2xl text-base leading-relaxed text-[#A1A1AA] sm:text-lg">
+          O YouTube Sem Mimimi é um treinamento online criado por Lucas e comercializado pela LSR
+          Entretenimento Digital Ltda via Kiwify. Voltado para quem deseja estruturar canais pessoais
+          ou canais dark, o curso anuncia mais de 50 aulas em 6 módulos, materiais de apoio e bônus
+          de edição, sem promessa de renda rápida ou resultados garantidos.
+        </p>
+
+        <p class="mt-5 text-xs text-[#A1A1AA]">
+          Leitura imparcial baseada nas informações públicas da oferta, da plataforma Kiwify e do
+          Código de Defesa do Consumidor.
+        </p>
+      </div>
+
+      <!-- Identidade Visual Cinematográfica (Kratos) -->
+      <div class="lg:col-span-5">
+        <div
+          class="relative mx-auto max-w-[340px] overflow-hidden rounded-3xl border border-[#EF4444]/25 bg-[#111115] p-5 shadow-2xl shadow-black/70"
+        >
+          <div
+            class="pointer-events-none absolute -top-16 left-1/2 h-44 w-44 -translate-x-1/2 rounded-full bg-[#EF4444]/25 blur-3xl"
+            aria-hidden="true"
+          >
+          </div>
+
+          <div class="relative overflow-hidden rounded-2xl border border-white/[0.1] bg-[#09090B]">
+            <img
+              src={BRAND_VISUAL.kratosImage}
+              alt={BRAND_VISUAL.kratosAlt}
+              width={BRAND_VISUAL.kratosWidth}
+              height={BRAND_VISUAL.kratosHeight}
+              fetchpriority="high"
+              decoding="async"
+              class="aspect-square w-full object-cover"
+            />
+            <div
+              class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090B]/80 via-transparent to-transparent"
+              aria-hidden="true"
+            >
+            </div>
+            <div class="absolute right-3 bottom-3 left-3 flex items-center justify-between gap-2">
+              <span
+                class="rounded-md border border-[#EF4444]/40 bg-[#09090B]/85 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#F4F4F5] backdrop-blur-sm"
+              >
+                YouTube Sem Mimimi
+              </span>
+              <span
+                class="rounded-md border border-white/[0.12] bg-[#09090B]/85 px-2 py-1 text-[11px] font-medium text-[#FBBF24] backdrop-blur-sm"
+              >
+                6 Módulos
+              </span>
+            </div>
+          </div>
+
+          <div class="relative mt-4 space-y-2.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-[#A1A1AA]">Criador</span>
+              <span class="font-semibold text-[#F4F4F5]">{SITE_META.creator}</span>
+            </div>
+            <div class="h-px bg-white/[0.07]" aria-hidden="true"></div>
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-[#A1A1AA]">Empresa</span>
+              <span class="font-medium text-[#E4E4E7]">{SITE_META.company}</span>
+            </div>
+            <div class="h-px bg-white/[0.07]" aria-hidden="true"></div>
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-[#A1A1AA]">Checkout oficial</span>
+              <span class="font-semibold text-[#EF4444]">{SITE_META.platform} • 7 dias</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="resumo" class="mt-12 scroll-mt-24 sm:mt-16" aria-label="Resumo rápido do curso">
+      <div class="mb-3 flex items-center justify-between">
+        <span class="text-xs font-semibold uppercase tracking-[0.14em] text-[#A1A1AA]">
+          Resumo e Ficha Técnica
+        </span>
+        <span class="ml-4 h-px flex-1 bg-white/[0.08]" aria-hidden="true"></span>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          QUICK_FACTS.map((fact) => (
+            <div class="cinema-card rounded-2xl p-5">
+              <p class="text-xs font-medium uppercase tracking-wider text-[#F59E0B]">{fact.label}</p>
+              <p class="font-display mt-2 text-lg font-bold text-[#F4F4F5]">{fact.value}</p>
+              <p class="mt-2 text-sm leading-relaxed text-[#A1A1AA]">{fact.detail}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="mt-7 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between rounded-2xl border border-white/[0.08] bg-[#111115]/80 px-5 py-4">
+        <p class="text-sm text-[#A1A1AA]">
+          Quer conferir o preço atualizado e os termos vigentes antes de decidir?
+        </p>
+        <a
+          href={AFFILIATE_URL}
+          target="_blank"
+          rel="nofollow sponsored noopener noreferrer"
+          class="inline-flex min-h-[46px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#EF4444] px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-red-950/40 transition-colors hover:bg-[#DC2626]"
+        >
+          <span>Conferir oferta na Kiwify</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

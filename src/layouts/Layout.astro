@@ -1,0 +1,201 @@
+---
+import '../styles/global.css';
+import {
+  AFFILIATE_URL,
+  BRAND_VISUAL,
+  COURSE_MODULES,
+  FAQ_ITEMS,
+  SITE_META,
+  YOUTUBE_YPP_HELP_URL,
+} from '../data/courseData';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = SITE_META.title, description = SITE_META.description } = Astro.props;
+const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : Astro.url.href;
+const ogImageUrl = Astro.site
+  ? new URL(BRAND_VISUAL.kratosImage, Astro.site).toString()
+  : BRAND_VISUAL.kratosImage;
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${canonicalUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://analise-youtube-sem-mimimi.vercel.app/' },
+        { '@type': 'ListItem', position: 2, name: 'Cursos', item: 'https://analise-youtube-sem-mimimi.vercel.app/cursos/' },
+        { '@type': 'ListItem', position: 3, name: 'YouTube Sem Mimimi', item: canonicalUrl },
+      ],
+    },
+    {
+      '@type': 'Article',
+      '@id': `${canonicalUrl}#article`,
+      headline: 'Curso YouTube Sem Mimimi vale a pena? Análise do conteúdo, módulos e proposta',
+      description,
+      inLanguage: 'pt-BR',
+      datePublished: SITE_META.datePublished,
+      dateModified: SITE_META.dateModified,
+      mainEntityOfPage: {
+        '@type': 'WebPage',
+        '@id': canonicalUrl,
+      },
+      author: {
+        '@type': 'Organization',
+        name: 'Análise Independente YouTube Sem Mimimi',
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: 'Análise Independente YouTube Sem Mimimi',
+      },
+      about: {
+        '@id': `${canonicalUrl}#course`,
+      },
+      citation: [YOUTUBE_YPP_HELP_URL],
+    },
+    {
+      '@type': 'Course',
+      '@id': `${canonicalUrl}#course`,
+      name: SITE_META.productName,
+      description:
+        'Treinamento online criado por Lucas e vendido pela LSR Entretenimento Digital Ltda via Kiwify, focado na criação e no crescimento de canais pessoais e canais dark no YouTube, com mais de 50 aulas em 6 módulos, PDFs, pack de edição e análise semanal de canal.',
+      inLanguage: 'pt-BR',
+      provider: {
+        '@type': 'Organization',
+        name: SITE_META.company,
+      },
+      instructor: {
+        '@type': 'Person',
+        name: SITE_META.creator,
+      },
+      syllabusSections: COURSE_MODULES.map((mod) => ({
+        '@type': 'Syllabus',
+        name: `Módulo ${mod.number}: ${mod.title}`,
+        description: mod.summary,
+      })),
+      offers: {
+        '@id': `${canonicalUrl}#offer`,
+      },
+    },
+    {
+      '@type': 'Offer',
+      '@id': `${canonicalUrl}#offer`,
+      name: `${SITE_META.productName} (Checkout Oficial Kiwify)`,
+      url: AFFILIATE_URL,
+      priceCurrency: 'BRL',
+      priceSpecification: {
+        '@type': 'PriceSpecification',
+        minPrice: 259.9,
+        maxPrice: 397.0,
+        priceCurrency: 'BRL',
+        description:
+          'Preços observados entre R$ 259,90 e R$ 397,00 em diferentes páginas de venda. O valor válido no momento da compra é sempre o exibido no checkout oficial da Kiwify.',
+      },
+      availability: 'https://schema.org/InStock',
+      seller: {
+        '@type': 'Organization',
+        name: SITE_META.company,
+      },
+      itemOffered: {
+        '@id': `${canonicalUrl}#course`,
+      },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${canonicalUrl}#faq`,
+      mainEntity: FAQ_ITEMS.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer,
+        },
+      })),
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="pt-BR" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Análise Independente YouTube Sem Mimimi" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="theme-color" content="#09090B" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content={String(BRAND_VISUAL.kratosWidth)} />
+    <meta property="og:image:height" content={String(BRAND_VISUAL.kratosHeight)} />
+    <meta property="og:image:alt" content={BRAND_VISUAL.kratosAlt} />
+    <meta property="og:site_name" content="YouTube Sem Mimimi | Análise" />
+    <meta property="article:published_time" content={SITE_META.datePublished} />
+    <meta property="article:modified_time" content={SITE_META.dateModified} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Typography (Google Fonts with display=swap for CWV) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    />
+
+    <!-- Native JSON-LD Schema: Article + Course + Offer + FAQPage -->
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  </head>
+  <body class="bg-[#09090B] text-[#F4F4F5] antialiased selection:bg-red-500/30 selection:text-white">
+    <a
+      href="#conteudo-principal"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[#EF4444] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+    >
+      Pular para o conteúdo principal
+    </a>
+
+    <slot />
+
+    <script is:inline>
+      (() => {
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReduced || !('IntersectionObserver' in window)) return;
+
+        document.documentElement.classList.add('js-enabled');
+        const elements = document.querySelectorAll('.reveal');
+
+        const observer = new IntersectionObserver(
+          (entries, obs) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
+              }
+            }
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
+        );
+
+        elements.forEach((el) => observer.observe(el));
+      })();
+    </script>
+  </body>
+</html>

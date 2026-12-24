@@ -1,0 +1,32 @@
+---
+import { SITE_BRAND } from '../data/siteConfig';
+---
+
+<footer class="border-t border-white/[0.08] bg-[#09090B] py-10">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col justify-between gap-6 border-b border-white/[0.07] pb-8 md:flex-row md:items-center">
+      <div>
+        <p class="font-display text-sm font-bold text-[#F4F4F5]">{SITE_BRAND.name}</p>
+        <p class="mt-1 text-xs text-[#71717A]">{SITE_BRAND.tagline} • {SITE_BRAND.updatedYear}</p>
+      </div>
+      <nav class="flex flex-wrap gap-x-6 gap-y-2 text-xs text-[#A1A1AA]" aria-label="Links do rodapé">
+        <a href="/" class="transition-colors hover:text-[#F4F4F5]">Início</a>
+        <a href="/cursos/" class="transition-colors hover:text-[#F4F4F5]">Todos os Cursos</a>
+        <a href="/cursos/cvd/" class="transition-colors hover:text-[#F4F4F5]">Comunidade Viver de Dólar</a>
+        <a href="/cursos/youtube-sem-mimimi/" class="transition-colors hover:text-[#F4F4F5]">YouTube Sem Mimimi</a>
+      </nav>
+    </div>
+
+    <div class="mt-6 space-y-2 text-xs leading-relaxed text-[#71717A]">
+      <p>
+        <strong class="font-medium text-[#A1A1AA]">Transparência de afiliado:</strong> algumas
+        análises utilizam links de afiliado. Caso você decida adquirir algum treinamento por eles,
+        podemos receber comissão sem custo adicional no valor pago.
+      </p>
+      <p>
+        Conteúdo informativo e independente, sem promessa de renda rápida ou garantia de resultados
+        financeiros.
+      </p>
+    </div>
+  </div>
+</footer>

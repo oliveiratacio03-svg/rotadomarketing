@@ -1,0 +1,62 @@
+---
+import { AFFILIATE_URL, BRAND_VISUAL, SITE_META } from '../data/courseData';
+---
+
+<section class="relative overflow-hidden py-16 sm:py-24">
+  <div
+    class="pointer-events-none absolute inset-0"
+    style="background: radial-gradient(60% 70% at 50% 100%, rgba(239, 68, 68, 0.14) 0%, transparent 72%);"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+    <div class="reveal rounded-3xl border border-white/[0.1] bg-[#111115]/90 p-8 sm:p-12">
+      <div class="mx-auto mb-5 flex flex-col items-center gap-3">
+        <img
+          src={BRAND_VISUAL.kratosImage}
+          alt={BRAND_VISUAL.kratosAlt}
+          width="68"
+          height="68"
+          loading="lazy"
+          decoding="async"
+          class="h-[68px] w-[68px] rounded-2xl object-cover ring-2 ring-[#EF4444]/50 shadow-lg shadow-red-950/60"
+        />
+        <span
+          class="inline-flex items-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.04] px-3.5 py-1 text-xs font-medium text-[#D4D4D8]"
+        >
+          Checkout oficial via {SITE_META.platform}
+        </span>
+      </div>
+
+      <h2 class="font-display text-2xl font-extrabold text-[#F4F4F5] sm:text-4xl">
+        Confira o preço vigente e a garantia de 7 dias diretamente na Kiwify
+      </h2>
+
+      <p class="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#A1A1AA] sm:text-base">
+        Como páginas diferentes exibem preços distintos, a maneira mais segura de validar o valor
+        atual, o parcelamento e os termos da garantia de 7 dias é acessando o checkout oficial da
+        LSR Entretenimento Digital Ltda.
+      </p>
+
+      <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <a
+          href={AFFILIATE_URL}
+          target="_blank"
+          rel="nofollow sponsored noopener noreferrer"
+          class="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-[#EF4444] px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-red-950/50 transition-colors hover:bg-[#DC2626] sm:w-auto sm:text-base"
+        >
+          <span>Acessar checkout oficial na Kiwify</span>
+          <span aria-hidden="true">→</span>
+        </a>
+
+        <a
+          href="#topo"
+          class="inline-flex min-h-[52px] w-full items-center justify-center rounded-xl border border-white/[0.1] bg-[#09090B] px-6 py-3.5 text-sm font-medium text-[#A1A1AA] transition-colors hover:border-white/25 hover:text-[#F4F4F5] sm:w-auto"
+        >
+          Voltar ao topo
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

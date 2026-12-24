@@ -1,0 +1,197 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { REVIEWS_CATALOG, SITE_BRAND } from '../data/siteConfig';
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_BRAND.url}/#website`,
+      url: `${SITE_BRAND.url}/`,
+      name: SITE_BRAND.name,
+      description: SITE_BRAND.description,
+      inLanguage: 'pt-BR',
+    },
+    {
+      '@type': 'ItemList',
+      '@id': `${SITE_BRAND.url}/#reviews`,
+      name: 'Reviews de Cursos Digitais',
+      itemListElement: REVIEWS_CATALOG.map((item, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: item.shortTitle,
+        url: `${SITE_BRAND.url}${item.href}`,
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={`${SITE_BRAND.name} — Análises Independentes de Cursos e Comunidades`}
+  description={SITE_BRAND.description}
+  ogType="website"
+  siteName={SITE_BRAND.name}
+  structuredData={structuredData}
+>
+  <SiteHeader />
+
+  <main id="conteudo-principal">
+    <section class="relative overflow-hidden border-b border-white/[0.08] pt-28 pb-16 sm:pt-36 sm:pb-24">
+      <div class="hub-glow pointer-events-none absolute inset-0" aria-hidden="true"></div>
+      <div class="cinema-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
+
+      <div class="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.04] px-3.5 py-1.5 text-xs font-medium text-[#E4E4E7]">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#F59E0B]" aria-hidden="true"></span>
+            <span>{SITE_BRAND.subniche} • {SITE_BRAND.updatedYear}</span>
+          </div>
+
+          <h1 class="font-display text-3xl font-extrabold leading-[1.12] tracking-tight text-[#F4F4F5] sm:text-5xl">
+            Reviews técnicos e transparentes antes de você comprar um curso online
+          </h1>
+
+          <p class="mt-5 max-w-2xl text-base leading-relaxed text-[#A1A1AA] sm:text-lg">
+            Analisamos ficha técnica, estrutura de módulos, plataforma de pagamento, garantia legal
+            de 7 dias e <strong>limites realistas</strong> de cada treinamento — sem promessas de
+            renda rápida.
+          </p>
+
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a
+              href="/cursos/"
+              class="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#F4F4F5] px-5 py-2.5 text-sm font-semibold text-[#09090B] transition-colors hover:bg-white"
+            >
+              <span>Ver categoria de Cursos</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-b border-white/[0.08] py-16 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[#F59E0B]">
+              Análises Publicadas
+            </p>
+            <h2 class="font-display mt-2 text-2xl font-bold text-[#F4F4F5] sm:text-3xl">
+              Cursos avaliados em destaque
+            </h2>
+          </div>
+          <a href="/cursos/" class="text-sm font-medium text-[#A1A1AA] transition-colors hover:text-[#F4F4F5]">
+            Ir para /cursos/ →
+          </a>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-2">
+          {
+            REVIEWS_CATALOG.map((item) => (
+              <a
+                href={item.href}
+                class:list={[
+                  'group flex flex-col overflow-hidden rounded-3xl transition-all',
+                  item.accent === 'cvd' ? 'cvd-card' : 'cinema-card cinema-card-accent',
+                ]}
+              >
+                <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#09090B]">
+                  <img
+                    src={item.image}
+                    alt={item.imageAlt}
+                    title={item.imageTitle}
+                    width={item.imageWidth}
+                    height={item.imageHeight}
+                    loading="lazy"
+                    decoding="async"
+                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div
+                    class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090B]/90 via-[#09090B]/20 to-transparent"
+                    aria-hidden="true"
+                  />
+                  <span
+                    class:list={[
+                      'absolute bottom-4 left-4 rounded-md border px-3 py-1 text-xs font-semibold backdrop-blur-sm',
+                      item.accent === 'cvd'
+                        ? 'border-amber-400/40 bg-[#070B18]/85 text-amber-300'
+                        : 'border-[#EF4444]/40 bg-[#09090B]/85 text-[#FCA5A5]',
+                    ]}
+                  >
+                    {item.badge}
+                  </span>
+                </div>
+
+                <div class="flex flex-1 flex-col justify-between p-6 sm:p-7">
+                  <div>
+                    <p class="text-xs font-medium uppercase tracking-wider text-[#A1A1AA]">
+                      {item.category}
+                    </p>
+                    <h3 class="font-display mt-2 text-xl font-bold text-[#F4F4F5] sm:text-2xl">
+                      {item.shortTitle}
+                    </h3>
+                    <p class="mt-3 text-sm leading-relaxed text-[#A1A1AA]">{item.summary}</p>
+                  </div>
+
+                  <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] pt-4 text-xs">
+                    <span class="text-[#A1A1AA]">
+                      Produtor: <strong class="font-medium text-[#E4E4E7]">{item.producer}</strong>
+                    </span>
+                    <span
+                      class:list={[
+                        'font-semibold',
+                        item.accent === 'cvd' ? 'text-amber-300' : 'text-[#EF4444]',
+                      ]}
+                    >
+                      Ler análise completa →
+                    </span>
+                  </div>
+                </div>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div class="cinema-card rounded-2xl p-6">
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#F59E0B]">Critério 01</p>
+            <h3 class="font-display mt-2 text-lg font-bold text-[#F4F4F5]">Dados verificáveis</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#A1A1AA]">
+              Separamos o que está listado na oferta oficial daquilo que exige confirmação no
+              checkout antes da compra.
+            </p>
+          </div>
+
+          <div class="cinema-card rounded-2xl p-6">
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#F59E0B]">Critério 02</p>
+            <h3 class="font-display mt-2 text-lg font-bold text-[#F4F4F5]">Limites realistas</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#A1A1AA]">
+              Todo modelo digital envolve curva de aprendizado, risco operacional ou tempo de
+              execução. Mostramos ambos os lados.
+            </p>
+          </div>
+
+          <div class="cinema-card rounded-2xl p-6">
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#F59E0B]">Critério 03</p>
+            <h3 class="font-display mt-2 text-lg font-bold text-[#F4F4F5]">Proteção ao consumidor</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#A1A1AA]">
+              Destacamos a plataforma de pagamento e o direito legal de arrependimento de 7 dias
+              previsto no art. 49 do CDC.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>

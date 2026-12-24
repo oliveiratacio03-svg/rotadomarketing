@@ -1,0 +1,447 @@
+---
+import { DARK_CHECKLIST_STEPS } from '../data/courseData';
+---
+
+<section id="ferramentas" class="scroll-mt-20 border-b border-white/[0.08] py-16 sm:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="reveal max-w-3xl">
+      <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[#EF4444]">
+        Ferramentas Interativas Gratuitas
+      </p>
+      <h2 class="font-display mt-3 text-2xl font-bold text-[#F4F4F5] sm:text-4xl">
+        Simule cenários reais e organize seu canal dark
+      </h2>
+      <p class="mt-4 text-base leading-relaxed text-[#A1A1AA]">
+        Antes de investir em qualquer treinamento, teste duas ferramentas práticas: uma calculadora
+        educacional de receita por visualizações e um checklist interativo salvo no seu navegador.
+      </p>
+    </div>
+
+    <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <!-- Ferramenta 1: Simulador de Monetização -->
+      <div class="reveal cinema-card flex flex-col rounded-2xl p-6 sm:p-7 lg:col-span-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#F59E0B]">
+              Ferramenta 01
+            </span>
+            <h3 class="font-display mt-1 text-xl font-bold text-[#F4F4F5]">
+              Simulador de Potencial de Monetização
+            </h3>
+          </div>
+
+          <div
+            class="inline-flex rounded-lg border border-white/[0.1] bg-[#09090B] p-1"
+            role="group"
+            aria-label="Selecionar moeda da simulação"
+          >
+            <button
+              type="button"
+              data-currency="BRL"
+              class="currency-btn rounded-md bg-[#EF4444] px-3 py-1.5 text-xs font-semibold text-white transition-colors"
+              aria-pressed="true"
+            >
+              BRL (R$)
+            </button>
+            <button
+              type="button"
+              data-currency="USD"
+              class="currency-btn rounded-md px-3 py-1.5 text-xs font-semibold text-[#A1A1AA] transition-colors hover:text-white"
+              aria-pressed="false"
+            >
+              USD (US$)
+            </button>
+          </div>
+        </div>
+
+        <p class="mt-3 text-sm leading-relaxed text-[#A1A1AA]">
+          Escolha um nicho de referência e ajuste o volume de visualizações mensais para projetar
+          uma estimativa educacional de receita via AdSense (RPM = receita por mil visualizações).
+        </p>
+
+        <div class="mt-6">
+          <span class="block text-xs font-semibold uppercase tracking-wider text-[#A1A1AA]">
+            Nicho de referência
+          </span>
+          <div class="mt-2.5 grid grid-cols-2 gap-2" role="group" aria-label="Escolher nicho">
+            <button
+              type="button"
+              data-niche="curiosidades"
+              data-rpm-usd="1.2"
+              class="niche-btn min-h-[42px] rounded-xl border border-[#EF4444]/60 bg-[#EF4444]/15 px-3 py-2 text-left text-xs font-semibold text-white transition-colors sm:text-sm"
+              aria-pressed="true"
+            >
+              Curiosidades / Entret.
+            </button>
+            <button
+              type="button"
+              data-niche="financas"
+              data-rpm-usd="4.2"
+              class="niche-btn min-h-[42px] rounded-xl border border-white/[0.08] bg-[#09090B] px-3 py-2 text-left text-xs font-semibold text-[#A1A1AA] transition-colors hover:border-white/20 hover:text-white sm:text-sm"
+              aria-pressed="false"
+            >
+              Finanças / Negócios
+            </button>
+            <button
+              type="button"
+              data-niche="tecnologia"
+              data-rpm-usd="2.8"
+              class="niche-btn min-h-[42px] rounded-xl border border-white/[0.08] bg-[#09090B] px-3 py-2 text-left text-xs font-semibold text-[#A1A1AA] transition-colors hover:border-white/20 hover:text-white sm:text-sm"
+              aria-pressed="false"
+            >
+              Tecnologia
+            </button>
+            <button
+              type="button"
+              data-niche="gaming"
+              data-rpm-usd="0.9"
+              class="niche-btn min-h-[42px] rounded-xl border border-white/[0.08] bg-[#09090B] px-3 py-2 text-left text-xs font-semibold text-[#A1A1AA] transition-colors hover:border-white/20 hover:text-white sm:text-sm"
+              aria-pressed="false"
+            >
+              Gaming
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-6 space-y-5">
+          <div>
+            <div class="mb-2 flex items-center justify-between text-sm">
+              <label for="views-slider" class="font-medium text-[#E4E4E7]">
+                Visualizações mensais
+              </label>
+              <output id="views-output" class="font-display font-bold text-[#F4F4F5]">
+                100.000 views
+              </output>
+            </div>
+            <input
+              id="views-slider"
+              type="range"
+              min="10000"
+              max="1000000"
+              step="10000"
+              value="100000"
+              class="cinema-slider"
+            />
+            <div class="mt-1.5 flex justify-between text-[11px] text-[#71717A]">
+              <span>10 mil</span>
+              <span>250 mil</span>
+              <span>500 mil</span>
+              <span>1 milhão</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="mb-2 flex items-center justify-between text-sm">
+              <label for="rpm-slider" class="font-medium text-[#E4E4E7]">
+                RPM estimado (a cada 1.000 views)
+              </label>
+              <output id="rpm-output" class="font-display font-bold text-[#FBBF24]">
+                R$ 6,96
+              </output>
+            </div>
+            <input
+              id="rpm-slider"
+              type="range"
+              min="0.4"
+              max="8.0"
+              step="0.1"
+              value="1.2"
+              class="cinema-slider"
+            />
+            <div class="mt-1.5 flex justify-between text-[11px] text-[#71717A]">
+              <span id="rpm-min-label">R$ 2,32</span>
+              <span id="rpm-mid-label">R$ 23,20</span>
+              <span id="rpm-max-label">R$ 46,40</span>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="mt-6 rounded-2xl border border-white/[0.08] bg-[#09090B] p-5"
+          aria-live="polite"
+        >
+          <p class="text-xs font-semibold uppercase tracking-wider text-[#A1A1AA]">
+            Estimativa educacional mensal
+          </p>
+          <p
+            id="monthly-estimate"
+            class="font-display mt-1.5 text-3xl font-extrabold text-[#F4F4F5] sm:text-4xl"
+          >
+            R$ 696
+          </p>
+          <div class="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-[#A1A1AA]">
+            <span>Faixa conservadora a otimista: <strong id="range-estimate" class="text-[#E4E4E7]">R$ 522 a R$ 870</strong></span>
+            <span>Projeção em 12 meses: <strong id="annual-estimate" class="text-[#E4E4E7]">R$ 8.352</strong></span>
+          </div>
+        </div>
+
+        <p class="mt-4 text-xs leading-relaxed text-[#71717A]">
+          Aviso educacional: valores em BRL usam câmbio ilustrativo de R$ 5,80 por dólar. A receita
+          real no YouTube varia significativamente conforme país da audiência, tempo médio de
+          retenção, duração dos vídeos, sazonalidade e demanda dos anunciantes. Não há garantia de
+          ganhos.
+        </p>
+      </div>
+
+      <!-- Ferramenta 2: Checklist Interativo de Canal Dark -->
+      <div class="reveal cinema-card flex flex-col rounded-2xl p-6 sm:p-7 lg:col-span-6">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#F59E0B]">
+              Ferramenta 02
+            </span>
+            <h3 class="font-display mt-1 text-xl font-bold text-[#F4F4F5]">
+              Checklist de Criação de Canal Dark
+            </h3>
+          </div>
+
+          <button
+            type="button"
+            id="checklist-reset"
+            class="min-h-[36px] rounded-lg border border-white/[0.1] bg-[#09090B] px-3 py-1.5 text-xs font-medium text-[#A1A1AA] transition-colors hover:border-white/25 hover:text-white"
+          >
+            Limpar progresso
+          </button>
+        </div>
+
+        <p class="mt-3 text-sm leading-relaxed text-[#A1A1AA]">
+          Marque cada etapa concluída do seu fluxo inicial. Seu avanço fica salvo automaticamente no
+          navegador para você voltar quando quiser.
+        </p>
+
+        <div class="mt-5 rounded-xl border border-white/[0.08] bg-[#09090B] p-4">
+          <div class="flex items-center justify-between text-xs font-semibold">
+            <span id="checklist-count" class="text-[#E4E4E7]">0 de 6 etapas concluídas</span>
+            <span id="checklist-percent" class="text-[#F59E0B]">0%</span>
+          </div>
+          <div
+            class="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-white/[0.08]"
+            role="progressbar"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+            id="checklist-progressbar"
+          >
+            <div
+              id="checklist-bar-fill"
+              class="h-full w-0 rounded-full bg-gradient-to-r from-[#EF4444] to-[#F59E0B] transition-all duration-300"
+            >
+            </div>
+          </div>
+        </div>
+
+        <ul class="mt-5 space-y-2.5" id="dark-checklist-list">
+          {
+            DARK_CHECKLIST_STEPS.map((step) => (
+              <li>
+                <label
+                  for={`step-${step.id}`}
+                  class="checklist-item group flex cursor-pointer items-start gap-3.5 rounded-xl border border-white/[0.07] bg-[#09090B]/70 p-3.5 transition-colors hover:border-white/20"
+                >
+                  <input
+                    type="checkbox"
+                    id={`step-${step.id}`}
+                    data-step-id={step.id}
+                    class="checklist-checkbox mt-1 h-5 w-5 shrink-0 cursor-pointer rounded border-white/20 bg-[#111115] accent-[#EF4444]"
+                  />
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center gap-2">
+                      <span class="font-display text-xs font-bold text-[#EF4444]">
+                        {step.stepNumber}
+                      </span>
+                      <span class="checklist-title text-sm font-semibold text-[#F4F4F5] transition-colors">
+                        {step.title}
+                      </span>
+                    </div>
+                    <p class="mt-1 text-xs leading-relaxed text-[#A1A1AA]">{step.detail}</p>
+                  </div>
+                </label>
+              </li>
+            ))
+          }
+        </ul>
+
+        <p
+          id="checklist-status-msg"
+          class="mt-4 text-xs text-[#A1A1AA]"
+          aria-live="polite"
+        >
+          Progresso salvo localmente no navegador (localStorage).
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    // --- Ferramenta 1: Simulador de Monetização ---
+    const USD_TO_BRL = 5.8;
+    let currentCurrency = 'BRL';
+
+    const viewsSlider = document.getElementById('views-slider');
+    const rpmSlider = document.getElementById('rpm-slider');
+    const viewsOutput = document.getElementById('views-output');
+    const rpmOutput = document.getElementById('rpm-output');
+    const monthlyEstimate = document.getElementById('monthly-estimate');
+    const rangeEstimate = document.getElementById('range-estimate');
+    const annualEstimate = document.getElementById('annual-estimate');
+    const rpmMinLabel = document.getElementById('rpm-min-label');
+    const rpmMidLabel = document.getElementById('rpm-mid-label');
+    const rpmMaxLabel = document.getElementById('rpm-max-label');
+    const currencyButtons = document.querySelectorAll('.currency-btn');
+    const nicheButtons = document.querySelectorAll('.niche-btn');
+
+    const formatMoney = (amountUsd, currency, decimals = 0) => {
+      const value = currency === 'BRL' ? amountUsd * USD_TO_BRL : amountUsd;
+      const formatted = new Intl.NumberFormat('pt-BR', {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals,
+      }).format(value);
+      return currency === 'BRL' ? `R$ ${formatted}` : `US$ ${formatted}`;
+    };
+
+    const formatViews = (views) => {
+      return `${new Intl.NumberFormat('pt-BR').format(views)} views`;
+    };
+
+    const updateSimulator = () => {
+      if (!viewsSlider || !rpmSlider) return;
+      const views = Number(viewsSlider.value);
+      const rpmUsd = Number(rpmSlider.value);
+      const monthlyUsd = (views / 1000) * rpmUsd;
+
+      if (viewsOutput) viewsOutput.textContent = formatViews(views);
+      if (rpmOutput) rpmOutput.textContent = formatMoney(rpmUsd, currentCurrency, 2);
+      if (monthlyEstimate) monthlyEstimate.textContent = formatMoney(monthlyUsd, currentCurrency, 0);
+      if (rangeEstimate) {
+        rangeEstimate.textContent = `${formatMoney(monthlyUsd * 0.75, currentCurrency, 0)} a ${formatMoney(monthlyUsd * 1.25, currentCurrency, 0)}`;
+      }
+      if (annualEstimate) {
+        annualEstimate.textContent = formatMoney(monthlyUsd * 12, currentCurrency, 0);
+      }
+      if (rpmMinLabel) rpmMinLabel.textContent = formatMoney(0.4, currentCurrency, 2);
+      if (rpmMidLabel) rpmMidLabel.textContent = formatMoney(4.0, currentCurrency, 2);
+      if (rpmMaxLabel) rpmMaxLabel.textContent = formatMoney(8.0, currentCurrency, 2);
+    };
+
+    currencyButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.getAttribute('data-currency');
+        if (!selected) return;
+        currentCurrency = selected;
+        currencyButtons.forEach((b) => {
+          const active = b.getAttribute('data-currency') === currentCurrency;
+          b.setAttribute('aria-pressed', String(active));
+          b.className = active
+            ? 'currency-btn rounded-md bg-[#EF4444] px-3 py-1.5 text-xs font-semibold text-white transition-colors'
+            : 'currency-btn rounded-md px-3 py-1.5 text-xs font-semibold text-[#A1A1AA] transition-colors hover:text-white';
+        });
+        updateSimulator();
+      });
+    });
+
+    nicheButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const presetRpm = btn.getAttribute('data-rpm-usd');
+        if (presetRpm && rpmSlider) {
+          rpmSlider.value = presetRpm;
+        }
+        nicheButtons.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-pressed', String(active));
+          b.className = active
+            ? 'niche-btn min-h-[42px] rounded-xl border border-[#EF4444]/60 bg-[#EF4444]/15 px-3 py-2 text-left text-xs font-semibold text-white transition-colors sm:text-sm'
+            : 'niche-btn min-h-[42px] rounded-xl border border-white/[0.08] bg-[#09090B] px-3 py-2 text-left text-xs font-semibold text-[#A1A1AA] transition-colors hover:border-white/20 hover:text-white sm:text-sm';
+        });
+        updateSimulator();
+      });
+    });
+
+    viewsSlider?.addEventListener('input', updateSimulator);
+    rpmSlider?.addEventListener('input', updateSimulator);
+    updateSimulator();
+
+    // --- Ferramenta 2: Checklist Interativo de Canal Dark ---
+    const STORAGE_KEY = 'ysm_dark_channel_checklist_v1';
+    const checkboxes = Array.from(document.querySelectorAll('.checklist-checkbox'));
+    const countEl = document.getElementById('checklist-count');
+    const percentEl = document.getElementById('checklist-percent');
+    const progressBar = document.getElementById('checklist-progressbar');
+    const barFill = document.getElementById('checklist-bar-fill');
+    const statusMsg = document.getElementById('checklist-status-msg');
+    const resetBtn = document.getElementById('checklist-reset');
+
+    const loadState = () => {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch {
+        return {};
+      }
+    };
+
+    const saveState = (state) => {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {
+        // Ignore storage restrictions in private browsing
+      }
+    };
+
+    const syncChecklistUI = () => {
+      const total = checkboxes.length;
+      let done = 0;
+      const state = {};
+
+      checkboxes.forEach((cb) => {
+        const id = cb.getAttribute('data-step-id');
+        if (id) state[id] = cb.checked;
+        if (cb.checked) done += 1;
+
+        const wrapper = cb.closest('.checklist-item');
+        const title = wrapper?.querySelector('.checklist-title');
+        if (wrapper) {
+          wrapper.classList.toggle('border-[#EF4444]/40', cb.checked);
+          wrapper.classList.toggle('bg-[#EF4444]/[0.05]', cb.checked);
+        }
+        if (title) {
+          title.classList.toggle('line-through', cb.checked);
+          title.classList.toggle('text-[#A1A1AA]', cb.checked);
+        }
+      });
+
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      if (countEl) countEl.textContent = `${done} de ${total} etapas concluídas`;
+      if (percentEl) percentEl.textContent = `${pct}%`;
+      if (progressBar) progressBar.setAttribute('aria-valuenow', String(pct));
+      if (barFill) barFill.style.width = `${pct}%`;
+      if (statusMsg) {
+        statusMsg.textContent =
+          done === total
+            ? 'Base completa: seu fluxo inicial de canal dark está pronto para rodar com consistência.'
+            : 'Progresso salvo localmente no navegador (localStorage).';
+      }
+
+      saveState(state);
+    };
+
+    const saved = loadState();
+    checkboxes.forEach((cb) => {
+      const id = cb.getAttribute('data-step-id');
+      if (id && typeof saved[id] === 'boolean') {
+        cb.checked = saved[id];
+      }
+      cb.addEventListener('change', syncChecklistUI);
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      checkboxes.forEach((cb) => {
+        cb.checked = false;
+      });
+      syncChecklistUI();
+    });
+
+    syncChecklistUI();
+  })();
+</script>

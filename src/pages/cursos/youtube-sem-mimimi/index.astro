@@ -1,0 +1,48 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Navbar from '../../../components/Navbar.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import Hero from '../../../components/Hero.astro';
+import ModulesSection from '../../../components/ModulesSection.astro';
+import BonusSection from '../../../components/BonusSection.astro';
+import InteractiveTools from '../../../components/InteractiveTools.astro';
+import PricingGuarantee from '../../../components/PricingGuarantee.astro';
+import EvaluationSection from '../../../components/EvaluationSection.astro';
+import CommunityProofSection from '../../../components/CommunityProofSection.astro';
+import EditorialReview from '../../../components/EditorialReview.astro';
+import FaqSection from '../../../components/FaqSection.astro';
+import FinalCta from '../../../components/FinalCta.astro';
+import RelatedReviews from '../../../components/RelatedReviews.astro';
+import Footer from '../../../components/Footer.astro';
+import StickyCta from '../../../components/StickyCta.astro';
+---
+
+<Layout>
+  <Navbar />
+  <main id="conteudo-principal">
+    <article>
+      <div class="border-b border-white/[0.06] bg-[#09090B] pt-20 pb-3">
+        <Breadcrumbs
+          items={[
+            { label: 'Home', href: '/' },
+            { label: 'Cursos', href: '/cursos/' },
+            { label: 'YouTube Sem Mimimi' },
+          ]}
+        />
+      </div>
+      <Hero />
+      <ModulesSection />
+      <BonusSection />
+      <InteractiveTools />
+      <PricingGuarantee />
+      <EvaluationSection />
+      <CommunityProofSection />
+      <EditorialReview />
+      <FaqSection />
+      <FinalCta />
+      <RelatedReviews currentSlug="youtube-sem-mimimi" />
+    </article>
+  </main>
+  <Footer />
+  <StickyCta />
+</Layout>

@@ -1,0 +1,100 @@
+---
+import { CVD_IMAGES } from '../../data/cvdData';
+
+const navLinks = [
+  { href: '#resumo', label: 'Resumo' },
+  { href: '#o-que-inclui', label: 'O que inclui' },
+  { href: '#precos', label: 'Preços' },
+  { href: '#avaliacao', label: 'Avaliação' },
+  { href: '#faq', label: 'FAQ' },
+  { href: '/cursos/', label: '← Cursos' },
+];
+---
+
+<header class="fixed inset-x-0 top-0 z-50 border-b border-white/[0.09] bg-[#070B18]/88 backdrop-blur-md">
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+    <a
+      href="#topo"
+      class="group flex items-center gap-2.5 text-sm font-semibold tracking-tight text-white sm:text-base"
+      aria-label="Início - Comunidade Viver de Dólar Análise"
+    >
+      <img
+        src={CVD_IMAGES.logo.src}
+        alt={CVD_IMAGES.logo.alt}
+        title={CVD_IMAGES.logo.title}
+        width={CVD_IMAGES.logo.width}
+        height={CVD_IMAGES.logo.height}
+        decoding="async"
+        class="h-9 w-auto shrink-0 object-contain transition-transform duration-200 group-hover:scale-105"
+      />
+      <span class="font-display hidden whitespace-nowrap text-sm sm:inline">
+        Comunidade Viver de Dólar <span class="font-normal text-slate-400">| Análise</span>
+      </span>
+    </a>
+
+    <nav class="hidden items-center gap-6 md:flex" aria-label="Navegação da análise CVD">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="text-sm font-medium text-slate-300 transition-colors hover:text-amber-300"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <button
+      type="button"
+      id="cvd-menu-toggle"
+      class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/[0.12] bg-[#0D1326] text-white md:hidden"
+      aria-expanded="false"
+      aria-controls="cvd-nav-drawer"
+      aria-label="Abrir menu de navegação"
+    >
+      <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"></path>
+      </svg>
+    </button>
+  </div>
+
+  <div id="cvd-nav-drawer" class="hidden border-t border-white/[0.08] bg-[#070B18]/98 px-4 py-4 md:hidden">
+    <nav class="flex flex-col gap-1" aria-label="Navegação móvel CVD">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="cvd-nav-link flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium text-slate-300 transition-colors hover:bg-white/[0.05] hover:text-amber-300"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>
+
+<script is:inline>
+  (() => {
+    const toggle = document.getElementById('cvd-menu-toggle');
+    const drawer = document.getElementById('cvd-nav-drawer');
+    if (!toggle || !drawer) return;
+
+    const close = () => {
+      drawer.classList.add('hidden');
+      toggle.setAttribute('aria-expanded', 'false');
+    };
+
+    toggle.addEventListener('click', () => {
+      const isOpen = !drawer.classList.contains('hidden');
+      if (isOpen) close();
+      else {
+        drawer.classList.remove('hidden');
+        toggle.setAttribute('aria-expanded', 'true');
+      }
+    });
+
+    drawer.querySelectorAll('.cvd-nav-link').forEach((el) => el.addEventListener('click', close));
+  })();
+</script>

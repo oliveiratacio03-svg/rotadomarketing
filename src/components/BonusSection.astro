@@ -1,0 +1,76 @@
+---
+import { BONUS_ITEMS } from '../data/courseData';
+---
+
+<section id="bonus" class="scroll-mt-20 border-b border-white/[0.08] py-16 sm:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+      <div class="reveal lg:col-span-5">
+        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[#F59E0B]">
+          Entregáveis e Materiais Extras
+        </p>
+        <h2 class="font-display mt-3 text-2xl font-bold text-[#F4F4F5] sm:text-4xl">
+          Bônus de edição, acesso vitalício e análise semanal
+        </h2>
+        <p class="mt-4 text-base leading-relaxed text-[#A1A1AA]">
+          Além das mais de 50 aulas gravadas, a oferta inclui pacotes voltados à rotina de edição e
+          documentos em PDF. Para quem inicia um canal dark, reunir recursos sem direitos autorais
+          no mesmo lugar reduz o tempo gasto procurando arquivos básicos.
+        </p>
+
+        <div class="mt-6 rounded-2xl border border-[#F59E0B]/30 bg-[#F59E0B]/[0.06] p-5 sm:p-6">
+          <div class="flex items-center gap-2.5 text-[#FBBF24]">
+            <svg
+              class="h-5 w-5 shrink-0"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="1.8"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z"
+              ></path>
+            </svg>
+            <h3 class="font-display text-base font-bold text-[#FDE68A]">
+              Ponto de atenção: análise semanal de canal
+            </h3>
+          </div>
+
+          <p class="mt-3 text-sm leading-relaxed text-[#E4E4E7]">
+            A página do treinamento anuncia uma <strong class="font-semibold text-white">análise semanal de canal</strong>.
+            Porém, o checkout público da Kiwify não detalha se esse acompanhamento é individual ou em
+            grupo, nem informa a duração média ou a ordem de atendimento.
+          </p>
+          <p class="mt-3 text-sm leading-relaxed text-[#A1A1AA]">
+            O que confirmar antes de comprar (ou dentro dos 7 dias de garantia): formato das
+            análises, canal oficial de envio do seu link e prazo previsto para receber feedback.
+          </p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {
+            BONUS_ITEMS.map((item, idx) => (
+              <div
+                class:list={[
+                  'reveal cinema-card rounded-2xl p-5',
+                  idx === BONUS_ITEMS.length - 1 ? 'sm:col-span-2' : '',
+                ]}
+              >
+                <span class="inline-block rounded-md border border-white/[0.08] bg-white/[0.04] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#F59E0B]">
+                  {item.category}
+                </span>
+                <h3 class="font-display mt-3 text-lg font-bold text-[#F4F4F5]">{item.title}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-[#A1A1AA]">{item.description}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

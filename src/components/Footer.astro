@@ -1,0 +1,57 @@
+---
+import { BRAND_VISUAL, SITE_META } from '../data/courseData';
+---
+
+<footer class="border-t border-white/[0.08] bg-[#09090B] py-10">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div
+      class="flex flex-col justify-between gap-6 border-b border-white/[0.07] pb-8 md:flex-row md:items-center"
+    >
+      <div class="flex items-center gap-3">
+        <img
+          src={BRAND_VISUAL.kratosImage}
+          alt="Avatar Kratos do canal YouTube Sem Mimimi"
+          width="36"
+          height="36"
+          loading="lazy"
+          decoding="async"
+          class="h-9 w-9 shrink-0 rounded-lg object-cover ring-1 ring-[#EF4444]/40"
+        />
+        <div>
+          <p class="font-display text-sm font-semibold text-[#F4F4F5]">
+            YouTube Sem Mimimi <span class="font-normal text-[#A1A1AA]">| Análise Independente</span>
+          </p>
+          <p class="mt-0.5 text-xs text-[#71717A]">
+            Produto analisado: {SITE_META.productName} ({SITE_META.creator} / {SITE_META.company}).
+          </p>
+        </div>
+      </div>
+
+      <nav
+        class="flex flex-wrap gap-x-6 gap-y-2 text-xs text-[#A1A1AA]"
+        aria-label="Links do rodapé"
+      >
+        <a href="#modulos" class="transition-colors hover:text-[#F4F4F5]">Módulos</a>
+        <a href="#bonus" class="transition-colors hover:text-[#F4F4F5]">Bônus</a>
+        <a href="#ferramentas" class="transition-colors hover:text-[#F4F4F5]">Ferramentas</a>
+        <a href="#precos" class="transition-colors hover:text-[#F4F4F5]">Preços e Garantia</a>
+        <a href="#avaliacao" class="transition-colors hover:text-[#F4F4F5]">Avaliação</a>
+        <a href="#faq" class="transition-colors hover:text-[#F4F4F5]">FAQ</a>
+      </nav>
+    </div>
+
+    <div class="mt-6 space-y-2 text-xs leading-relaxed text-[#71717A]">
+      <p>
+        <strong class="font-medium text-[#A1A1AA]">Transparência de afiliado:</strong> este site
+        publica uma análise independente e pode receber uma comissão caso você decida adquirir o
+        treinamento pelo link de afiliado da Kiwify, sem nenhum custo adicional no valor pago por
+        você.
+      </p>
+      <p>
+        Esta página tem caráter informativo e editorial, sem vínculo societário com o YouTube ou com
+        a LSR Entretenimento Digital Ltda. Resultados na criação de conteúdo variam conforme
+        dedicação, nicho e consistência individual.
+      </p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,52 @@
+---
+import { CVD_IMAGES, CVD_META } from '../../data/cvdData';
+---
+
+<footer class="border-t border-white/[0.08] bg-[#070B18] py-10">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col justify-between gap-6 border-b border-white/[0.07] pb-8 md:flex-row md:items-center">
+      <div class="flex items-center gap-3">
+        <img
+          src={CVD_IMAGES.logo.src}
+          alt={CVD_IMAGES.logo.alt}
+          title={CVD_IMAGES.logo.title}
+          width={CVD_IMAGES.logo.width}
+          height={CVD_IMAGES.logo.height}
+          loading="lazy"
+          decoding="async"
+          class="h-10 w-auto shrink-0 object-contain"
+        />
+        <div>
+          <p class="font-display text-sm font-semibold text-white">
+            Comunidade Viver de Dólar <span class="font-normal text-slate-400">| Análise Independente</span>
+          </p>
+          <p class="mt-0.5 text-xs text-slate-400">
+            Produto analisado: {CVD_META.productName} ({CVD_META.producer} / {CVD_META.platform}).
+          </p>
+        </div>
+      </div>
+
+      <nav class="flex flex-wrap gap-x-6 gap-y-2 text-xs text-slate-400" aria-label="Links do rodapé CVD">
+        <a href="/" class="transition-colors hover:text-amber-300">Home</a>
+        <a href="/cursos/" class="transition-colors hover:text-amber-300">Todos os Cursos</a>
+        <a href="#resumo" class="transition-colors hover:text-amber-300">Ficha Técnica</a>
+        <a href="#o-que-inclui" class="transition-colors hover:text-amber-300">O que inclui</a>
+        <a href="#precos" class="transition-colors hover:text-amber-300">Preços e Garantia</a>
+        <a href="#faq" class="transition-colors hover:text-amber-300">FAQ</a>
+      </nav>
+    </div>
+
+    <div class="mt-6 space-y-2 text-xs leading-relaxed text-slate-400">
+      <p>
+        <strong class="font-medium text-slate-200">Transparência de afiliado:</strong> esta página
+        publica uma análise independente e pode receber comissão caso você opte por adquirir a
+        comunidade pelo link de afiliado da Kiwify, sem nenhum custo adicional no valor pago.
+      </p>
+      <p>
+        Conteúdo informativo e editorial, sem vínculo societário com o Google ou com o produtor
+        Thiago Boeira. Ganhos em dólar variam conforme estratégia, verba para anúncios, câmbio e
+        execução individual.
+      </p>
+    </div>
+  </div>
+</footer>

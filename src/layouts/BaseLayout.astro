@@ -1,0 +1,130 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalUrl?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+  ogImageWidth?: number;
+  ogImageHeight?: number;
+  ogType?: 'website' | 'article';
+  siteName?: string;
+  themeColor?: string;
+  bodyClass?: string;
+  articlePublishedTime?: string;
+  articleModifiedTime?: string;
+  structuredData?: Record<string, unknown>;
+}
+
+const {
+  title,
+  description,
+  canonicalUrl: customCanonical,
+  ogImage = '/images/cvd/cvd-logo-og.webp',
+  ogImageAlt = title,
+  ogImageWidth,
+  ogImageHeight,
+  ogType = 'website',
+  siteName = 'Rota do Marketing',
+  themeColor = '#09090B',
+  bodyClass = 'bg-[#09090B] text-[#F4F4F5] antialiased selection:bg-red-500/30 selection:text-white',
+  articlePublishedTime,
+  articleModifiedTime,
+  structuredData,
+} = Astro.props;
+
+const canonicalUrl =
+  customCanonical ?? (Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : Astro.url.href);
+
+const ogImageUrl =
+  ogImage.startsWith('http://') || ogImage.startsWith('https://')
+    ? ogImage
+    : Astro.site
+      ? new URL(ogImage, Astro.site).toString()
+      : ogImage;
+---
+
+<!doctype html>
+<html lang="pt-BR" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Rota do Marketing" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="theme-color" content={themeColor} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    {ogImageWidth && <meta property="og:image:width" content={String(ogImageWidth)} />}
+    {ogImageHeight && <meta property="og:image:height" content={String(ogImageHeight)} />}
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta property="og:site_name" content={siteName} />
+    {articlePublishedTime && <meta property="article:published_time" content={articlePublishedTime} />}
+    {articleModifiedTime && <meta property="article:modified_time" content={articleModifiedTime} />}
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Google Fonts with display=swap -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    />
+
+    {
+      structuredData && (
+        <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+      )
+    }
+  </head>
+  <body class={bodyClass}>
+    <a
+      href="#conteudo-principal"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[#F59E0B] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#070B18]"
+    >
+      Pular para o conteúdo principal
+    </a>
+
+    <slot />
+
+    <script is:inline>
+      (() => {
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReduced || !('IntersectionObserver' in window)) return;
+
+        document.documentElement.classList.add('js-enabled');
+        const elements = document.querySelectorAll('.reveal');
+
+        const observer = new IntersectionObserver(
+          (entries, obs) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
+              }
+            }
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
+        );
+
+        elements.forEach((el) => observer.observe(el));
+      })();
+    </script>
+  </body>
+</html>

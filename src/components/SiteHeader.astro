@@ -1,0 +1,84 @@
+---
+import { SITE_BRAND } from '../data/siteConfig';
+
+const navLinks = [
+  { href: '/', label: 'Início' },
+  { href: '/cursos/', label: 'Cursos' },
+  { href: '/cursos/cvd/', label: 'CVD (Dólar)' },
+  { href: '/cursos/youtube-sem-mimimi/', label: 'YouTube Sem Mimimi' },
+];
+---
+
+<header class="fixed inset-x-0 top-0 z-50 border-b border-white/[0.08] bg-[#09090B]/88 backdrop-blur-md">
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+    <a
+      href="/"
+      class="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-[#F4F4F5] sm:text-base"
+      aria-label={`Início - ${SITE_BRAND.name}`}
+    >
+      <span
+        class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#F59E0B] via-[#F43F5E] to-[#EF4444] font-display text-xs font-extrabold text-white shadow-sm"
+        aria-hidden="true"
+      >
+        RM
+      </span>
+      <span class="font-display whitespace-nowrap">
+        {SITE_BRAND.name}
+      </span>
+    </a>
+
+    <nav class="hidden items-center gap-6 md:flex" aria-label="Navegação principal">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="text-sm font-medium text-[#A1A1AA] transition-colors hover:text-[#F4F4F5]"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <button
+      type="button"
+      id="hub-menu-toggle"
+      class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/[0.1] bg-[#111115] text-[#F4F4F5] md:hidden"
+      aria-expanded="false"
+      aria-controls="hub-nav-drawer"
+      aria-label="Abrir menu de navegação"
+    >
+      <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"></path>
+      </svg>
+    </button>
+  </div>
+
+  <div id="hub-nav-drawer" class="hidden border-t border-white/[0.08] bg-[#09090B]/98 px-4 py-4 md:hidden">
+    <nav class="flex flex-col gap-1" aria-label="Navegação móvel">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium text-[#A1A1AA] transition-colors hover:bg-white/[0.04] hover:text-[#F4F4F5]"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>
+
+<script is:inline>
+  (() => {
+    const toggle = document.getElementById('hub-menu-toggle');
+    const drawer = document.getElementById('hub-nav-drawer');
+    if (!toggle || !drawer) return;
+    toggle.addEventListener('click', () => {
+      const isOpen = !drawer.classList.contains('hidden');
+      drawer.classList.toggle('hidden', isOpen);
+      toggle.setAttribute('aria-expanded', String(!isOpen));
+    });
+  })();
+</script>
