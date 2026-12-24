@@ -8,6 +8,7 @@ import {
   SITE_META,
   YOUTUBE_YPP_HELP_URL,
 } from '../data/courseData';
+import { SITE_BRAND } from '../data/siteConfig';
 
 interface Props {
   title?: string;
@@ -24,11 +25,19 @@ const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
     {
+      '@type': 'Organization',
+      '@id': `${SITE_BRAND.url}/#organization`,
+      name: SITE_BRAND.name,
+      url: `${SITE_BRAND.url}/`,
+      email: SITE_BRAND.editor.email,
+      founder: { '@type': 'Person', name: SITE_BRAND.editor.name },
+    },
+    {
       '@type': 'BreadcrumbList',
       '@id': `${canonicalUrl}#breadcrumb`,
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://analise-youtube-sem-mimimi.vercel.app/' },
-        { '@type': 'ListItem', position: 2, name: 'Cursos', item: 'https://analise-youtube-sem-mimimi.vercel.app/cursos/' },
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_BRAND.url}/` },
+        { '@type': 'ListItem', position: 2, name: 'Cursos', item: `${SITE_BRAND.url}/cursos/` },
         { '@type': 'ListItem', position: 3, name: 'YouTube Sem Mimimi', item: canonicalUrl },
       ],
     },
@@ -45,12 +54,12 @@ const structuredData = {
         '@id': canonicalUrl,
       },
       author: {
-        '@type': 'Organization',
-        name: 'Análise Independente YouTube Sem Mimimi',
+        '@type': 'Person',
+        name: SITE_BRAND.editor.name,
+        url: `${SITE_BRAND.url}/sobre/`,
       },
       publisher: {
-        '@type': 'Organization',
-        name: 'Análise Independente YouTube Sem Mimimi',
+        '@id': `${SITE_BRAND.url}/#organization`,
       },
       about: {
         '@id': `${canonicalUrl}#course`,
@@ -127,7 +136,7 @@ const structuredData = {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="author" content="Análise Independente YouTube Sem Mimimi" />
+    <meta name="author" content={SITE_BRAND.editor.name} />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="theme-color" content="#09090B" />
     <link rel="canonical" href={canonicalUrl} />

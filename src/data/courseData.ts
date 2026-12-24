@@ -100,9 +100,9 @@ export const SITE_META = {
   creator: 'Lucas',
   company: 'LSR Entretenimento Digital Ltda',
   platform: 'Kiwify',
-  updatedLabel: 'Análise Independente • Atualizado 2026',
+  updatedLabel: 'Análise Independente • Atualizado em 24/12/2026',
   datePublished: '2026-01-15',
-  dateModified: '2026-12-20',
+  dateModified: '2026-12-24',
 };
 
 export interface QuickFact {

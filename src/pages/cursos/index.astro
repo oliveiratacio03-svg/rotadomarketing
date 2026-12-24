@@ -10,6 +10,14 @@ const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
     {
+      '@type': 'Organization',
+      '@id': `${SITE_BRAND.url}/#organization`,
+      name: SITE_BRAND.name,
+      url: `${SITE_BRAND.url}/`,
+      email: SITE_BRAND.editor.email,
+      founder: { '@type': 'Person', name: SITE_BRAND.editor.name },
+    },
+    {
       '@type': 'CollectionPage',
       '@id': `${pageUrl}#collection`,
       url: pageUrl,
@@ -17,6 +25,7 @@ const structuredData = {
       description:
         'Diretório de análises independentes de cursos de marketing digital, YouTube orgânico e tráfego pago para afiliados em dólar.',
       inLanguage: 'pt-BR',
+      publisher: { '@id': `${SITE_BRAND.url}/#organization` },
     },
     {
       '@type': 'BreadcrumbList',

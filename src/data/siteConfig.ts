@@ -4,8 +4,16 @@ export const SITE_BRAND = {
   subniche: 'Ganhar Dinheiro na Internet e Reviews de Cursos',
   description:
     'Portal editorial independente com análises técnicas, ficha completa, prós, contras e limites realistas dos principais cursos de marketing digital, YouTube e afiliados.',
-  url: 'https://analise-youtube-sem-mimimi.vercel.app',
+  url: 'https://rotadomarketing.vercel.app',
   updatedYear: '2026',
+  updatedDate: '2026-12-24',
+  updatedDateLabel: '24/12/2026',
+  editor: {
+    name: 'Tácio Oliveira',
+    role: 'Editor Responsável',
+    email: 'oliveira.tacio03@gmail.com',
+    bio: 'Responsável editorial do Rota do Marketing, dedicado à análise técnica e transparente de cursos e comunidades digitais com foco em dados verificáveis e proteção ao consumidor.',
+  },
 };
 
 export interface ReviewCatalogItem {

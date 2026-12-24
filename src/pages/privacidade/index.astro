@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { SITE_BRAND } from '../../data/siteConfig';
+
+const pageUrl = `${SITE_BRAND.url}/privacidade/`;
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_BRAND.url}/#organization`,
+      name: SITE_BRAND.name,
+      url: `${SITE_BRAND.url}/`,
+      email: SITE_BRAND.editor.email,
+      founder: { '@type': 'Person', name: SITE_BRAND.editor.name },
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#privacy`,
+      url: pageUrl,
+      name: `Política de Privacidade | ${SITE_BRAND.name}`,
+      inLanguage: 'pt-BR',
+      publisher: { '@id': `${SITE_BRAND.url}/#organization` },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_BRAND.url}/` },
+        { '@type': 'ListItem', position: 2, name: 'Política de Privacidade', item: pageUrl },
+      ],
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={`Política de Privacidade | ${SITE_BRAND.name}`}
+  description="Política de Privacidade do Rota do Marketing em conformidade com a LGPD (Lei nº 13.709/2018): dados, cookies, links de terceiros e direitos do titular."
+  canonicalUrl={pageUrl}
+  structuredData={structuredData}
+>
+  <SiteHeader />
+
+  <main id="conteudo-principal">
+    <div class="border-b border-white/[0.06] bg-[#09090B] pt-20 pb-3">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Política de Privacidade' }]} />
+    </div>
+
+    <article class="mx-auto max-w-4xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+      <header class="border-b border-white/[0.08] pb-8">
+        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[#F59E0B]">
+          Conformidade LGPD • Atualizado em {SITE_BRAND.updatedDateLabel}
+        </p>
+        <h1 class="font-display mt-3 text-3xl font-extrabold tracking-tight text-[#F4F4F5] sm:text-5xl">
+          Política de Privacidade
+        </h1>
+        <p class="mt-4 text-base leading-relaxed text-[#A1A1AA]">
+          Esta política descreve como o <strong>{SITE_BRAND.name}</strong> (mantido por{' '}
+          <strong>{SITE_BRAND.editor.name}</strong>) trata informações durante a sua navegação, em
+          conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).
+        </p>
+      </header>
+
+      <div class="mt-8 space-y-7 text-[15px] leading-relaxed text-[#A1A1AA]">
+        <section>
+          <h2 class="font-display text-xl font-bold text-[#F4F4F5]">1. Coleta de dados</h2>
+          <p class="mt-2">
+            Este site é informativo e estático. Não exigimos cadastro, login nem coletamos dados de
+            pagamento diretamente. As calculadoras interativas rodam exclusivamente no navegador do
+            usuário, sem envio dos valores digitados para servidores próprios.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-display text-xl font-bold text-[#F4F4F5]">2. Cookies e métricas</h2>
+          <p class="mt-2">
+            A hospedagem pode registrar logs técnicos padrão (como endereço IP anonimizado,
+            navegador e página acessada) exclusivamente para segurança, estabilidade e entrega do
+            conteúdo. Você pode bloquear ou limpar cookies a qualquer momento nas configurações do
+            seu navegador.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-display text-xl font-bold text-[#F4F4F5]">3. Links de terceiros e afiliados</h2>
+          <p class="mt-2">
+            As páginas contêm links externos para sites oficiais de produtores, documentação pública
+            (ex.: Google) e plataformas de checkout (ex.: Kiwify). Ao clicar nesses links, o usuário
+            passa a estar sujeito às políticas de privacidade do respectivo site de destino.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-display text-xl font-bold text-[#F4F4F5]">4. Direitos do titular e contato</h2>
+          <p class="mt-2">
+            Caso deseje esclarecer dúvidas ou exercer direitos previstos na LGPD, entre em contato
+            diretamente pelo e-mail{' '}
+            <a
+              href={`mailto:${SITE_BRAND.editor.email}`}
+              class="font-medium text-[#FBBF24] underline underline-offset-2 hover:text-[#FDE68A]"
+            >
+              {SITE_BRAND.editor.email}
+            </a>.
+          </p>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>

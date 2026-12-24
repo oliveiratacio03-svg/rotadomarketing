@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { SITE_BRAND } from '../../data/siteConfig';
+
+const pageUrl = `${SITE_BRAND.url}/sobre/`;
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_BRAND.url}/#organization`,
+      name: SITE_BRAND.name,
+      url: `${SITE_BRAND.url}/`,
+      email: SITE_BRAND.editor.email,
+      founder: { '@type': 'Person', name: SITE_BRAND.editor.name },
+    },
+    {
+      '@type': 'AboutPage',
+      '@id': `${pageUrl}#about`,
+      url: pageUrl,
+      name: `Sobre e Metodologia | ${SITE_BRAND.name}`,
+      inLanguage: 'pt-BR',
+      publisher: { '@id': `${SITE_BRAND.url}/#organization` },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_BRAND.url}/` },
+        { '@type': 'ListItem', position: 2, name: 'Sobre', item: pageUrl },
+      ],
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={`Sobre e Metodologia | ${SITE_BRAND.name}`}
+  description="Conheça Tácio Oliveira, responsável pelo Rota do Marketing, nossa metodologia independente de análise de cursos e política de transparência de afiliados."
+  canonicalUrl={pageUrl}
+  structuredData={structuredData}
+>
+  <SiteHeader />
+
+  <main id="conteudo-principal">
+    <div class="border-b border-white/[0.06] bg-[#09090B] pt-20 pb-3">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Sobre' }]} />
+    </div>
+
+    <article class="mx-auto max-w-4xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+      <header class="border-b border-white/[0.08] pb-8">
+        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[#F59E0B]">
+          Transparência Editorial (E-E-A-T)
+        </p>
+        <h1 class="font-display mt-3 text-3xl font-extrabold tracking-tight text-[#F4F4F5] sm:text-5xl">
+          Sobre o {SITE_BRAND.name}
+        </h1>
+        <p class="mt-4 text-base leading-relaxed text-[#A1A1AA]">
+          O <strong>{SITE_BRAND.name}</strong> é um portal editorial independente dedicado à
+          análise técnica de cursos, treinamentos e comunidades digitais no subnicho de marketing
+          digital, YouTube e afiliados.
+        </p>
+      </header>
+
+      <div class="mt-8 space-y-8 text-[15px] leading-relaxed text-[#D4D4D8]">
+        <section>
+          <h2 class="font-display text-2xl font-bold text-[#F4F4F5]">Responsável editorial</h2>
+          <p class="mt-3 text-[#A1A1AA]">
+            O projeto é editado e mantido por <strong class="text-[#F4F4F5]">{SITE_BRAND.editor.name}</strong>
+            {' '}({SITE_BRAND.editor.role}). Contato direto para correções factuais, sugestões de
+            pauta ou solicitações:{' '}
+            <a
+              href={`mailto:${SITE_BRAND.editor.email}`}
+              class="font-medium text-[#FBBF24] underline underline-offset-2 hover:text-[#FDE68A]"
+            >
+              {SITE_BRAND.editor.email}
+            </a>.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-display text-2xl font-bold text-[#F4F4F5]">Nossa metodologia de avaliação</h2>
+          <p class="mt-3 text-[#A1A1AA]">
+            Todas as análises publicadas seguem cinco critérios objetivos, sem notas ou estrelas
+            inventadas:
+          </p>
+          <ol class="mt-4 list-decimal space-y-2.5 pl-5 text-[#A1A1AA]">
+            <li><strong class="text-[#F4F4F5]">Identificação real:</strong> quem produz, quem vende e em qual plataforma de checkout o curso é hospedado.</li>
+            <li><strong class="text-[#F4F4F5]">Escopo verificável:</strong> módulos, materiais extras e limitações do que não está claramente detalhado na oferta.</li>
+            <li><strong class="text-[#F4F4F5]">Transparência de preço:</strong> orientação clara para validar o valor final no checkout oficial, especialmente quando há lotes ou páginas distintas.</li>
+            <li><strong class="text-[#F4F4F5]">Direitos do consumidor:</strong> destaque ao prazo legal de arrependimento de 7 dias previsto no art. 49 do CDC.</li>
+            <li><strong class="text-[#F4F4F5]">Limites realistas:</strong> explicitação de custos extras (ex.: verba de anúncios), curva de aprendizado e ausência de garantia de lucro.</li>
+          </ol>
+        </section>
+
+        <section>
+          <h2 class="font-display text-2xl font-bold text-[#F4F4F5]">Independência e links de afiliado</h2>
+          <p class="mt-3 text-[#A1A1AA]">
+            Algumas páginas incluem links de afiliado identificados com o atributo técnico
+            <code class="rounded bg-white/[0.06] px-1.5 py-0.5 text-xs text-[#FBBF24]">rel="sponsored nofollow noopener noreferrer"</code>.
+            Quando um leitor decide comprar através desses links, o site pode receber comissão sem
+            nenhum acréscimo no valor pago pelo comprador. Isso nunca impede o registro de pontos de
+            atenção ou contraindicações.
+          </p>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>

@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { SITE_BRAND } from '../../data/siteConfig';
+
+const pageUrl = `${SITE_BRAND.url}/termos/`;
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_BRAND.url}/#organization`,
+      name: SITE_BRAND.name,
+      url: `${SITE_BRAND.url}/`,
+      email: SITE_BRAND.editor.email,
+      founder: { '@type': 'Person', name: SITE_BRAND.editor.name },
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#terms`,
+      url: pageUrl,
+      name: `Termos de Uso | ${SITE_BRAND.name}`,
+      inLanguage: 'pt-BR',
+      publisher: { '@id': `${SITE_BRAND.url}/#organization` },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_BRAND.url}/` },
+        { '@type': 'ListItem', position: 2, name: 'Termos de Uso', item: pageUrl },
+      ],
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={`Termos de Uso | ${SITE_BRAND.name}`}
+  description="Termos de Uso do Rota do Marketing: caráter editorial informativo, transparência de afiliados, isenção de promessa de ganhos e responsabilidade."
+  canonicalUrl={pageUrl}
+  structuredData={structuredData}
+>
+  <SiteHeader />
+
+  <main id="conteudo-principal">
+    <div class="border-b border-white/[0.06] bg-[#09090B] pt-20 pb-3">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Termos de Uso' }]} />
+    </div>
+
+    <article class="mx-auto max-w-4xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+      <header class="border-b border-white/[0.08] pb-8">
+        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[#F59E0B]">
+          Regras de Utilização • Atualizado em {SITE_BRAND.updatedDateLabel}
+        </p>
+        <h1 class="font-display mt-3 text-3xl font-extrabold tracking-tight text-[#F4F4F5] sm:text-5xl">
+          Termos de Uso
+        </h1>
+        <p class="mt-4 text-base leading-relaxed text-[#A1A1AA]">
+          Ao acessar o <strong>{SITE_BRAND.name}</strong> (mantido por{' '}
+          <strong>{SITE_BRAND.editor.name}</strong>), você concorda com os termos descritos abaixo.
+        </p>
+      </header>
+
+      <div class="mt-8 space-y-7 text-[15px] leading-relaxed text-[#A1A1AA]">
+        <section>
+          <h2 class="font-display text-xl font-bold text-[#F4F4F5]">1. Caráter informativo</h2>
+          <p class="mt-2">
+            Todo o conteúdo publicado neste site possui finalidade exclusivamente informativa e
+            editorial. Preços, condições de parcelamento, bônus e garantias estendidas podem ser
+            alterados pelos produtores sem aviso prévio — valide sempre os termos finais no checkout
+            oficial antes de comprar.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-display text-xl font-bold text-[#F4F4F5]">2. Ausência de garantia de resultados</h2>
+          <p class="mt-2">
+            Nenhuma análise, simulação ou calculadora publicada neste site representa promessa de
+            ganhos financeiros. Resultados em marketing digital, tráfego pago ou criação de conteúdo
+            dependem de execução individual, mercado, verba e constância.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-display text-xl font-bold text-[#F4F4F5]">3. Links de afiliado e relação com terceiros</h2>
+          <p class="mt-2">
+            O <strong>{SITE_BRAND.name}</strong> não é proprietário nem representante societário
+            das marcas, cursos ou plataformas avaliadas. Podemos receber comissão por compras
+            realizadas via links de afiliado, sem custo adicional ao comprador.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-display text-xl font-bold text-[#F4F4F5]">4. Propriedade intelectual e contato</h2>
+          <p class="mt-2">
+            Os textos originais e o código deste portal pertencem ao responsável editorial. Marcas,
+            logos e nomes de terceiros pertencem aos seus respectivos titulares e são citados apenas
+            para identificação editorial. Dúvidas:{' '}
+            <a
+              href={`mailto:${SITE_BRAND.editor.email}`}
+              class="font-medium text-[#FBBF24] underline underline-offset-2 hover:text-[#FDE68A]"
+            >
+              {SITE_BRAND.editor.email}
+            </a>.
+          </p>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>

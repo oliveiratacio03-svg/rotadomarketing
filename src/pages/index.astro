@@ -8,12 +8,21 @@ const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
     {
+      '@type': 'Organization',
+      '@id': `${SITE_BRAND.url}/#organization`,
+      name: SITE_BRAND.name,
+      url: `${SITE_BRAND.url}/`,
+      email: SITE_BRAND.editor.email,
+      founder: { '@type': 'Person', name: SITE_BRAND.editor.name },
+    },
+    {
       '@type': 'WebSite',
       '@id': `${SITE_BRAND.url}/#website`,
       url: `${SITE_BRAND.url}/`,
       name: SITE_BRAND.name,
       description: SITE_BRAND.description,
       inLanguage: 'pt-BR',
+      publisher: { '@id': `${SITE_BRAND.url}/#organization` },
     },
     {
       '@type': 'ItemList',

@@ -7,13 +7,19 @@ import { SITE_BRAND } from '../data/siteConfig';
     <div class="flex flex-col justify-between gap-6 border-b border-white/[0.07] pb-8 md:flex-row md:items-center">
       <div>
         <p class="font-display text-sm font-bold text-[#F4F4F5]">{SITE_BRAND.name}</p>
-        <p class="mt-1 text-xs text-[#71717A]">{SITE_BRAND.tagline} • {SITE_BRAND.updatedYear}</p>
+        <p class="mt-1 text-xs text-[#71717A]">
+          {SITE_BRAND.tagline} • Responsável: {SITE_BRAND.editor.name} ({SITE_BRAND.updatedYear})
+        </p>
       </div>
       <nav class="flex flex-wrap gap-x-6 gap-y-2 text-xs text-[#A1A1AA]" aria-label="Links do rodapé">
         <a href="/" class="transition-colors hover:text-[#F4F4F5]">Início</a>
         <a href="/cursos/" class="transition-colors hover:text-[#F4F4F5]">Todos os Cursos</a>
         <a href="/cursos/cvd/" class="transition-colors hover:text-[#F4F4F5]">Comunidade Viver de Dólar</a>
         <a href="/cursos/youtube-sem-mimimi/" class="transition-colors hover:text-[#F4F4F5]">YouTube Sem Mimimi</a>
+        <a href="/sobre/" class="transition-colors hover:text-[#F4F4F5]">Sobre</a>
+        <a href="/contato/" class="transition-colors hover:text-[#F4F4F5]">Contato</a>
+        <a href="/privacidade/" class="transition-colors hover:text-[#F4F4F5]">Privacidade</a>
+        <a href="/termos/" class="transition-colors hover:text-[#F4F4F5]">Termos</a>
       </nav>
     </div>
 

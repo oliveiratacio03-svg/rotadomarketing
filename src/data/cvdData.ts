@@ -3,15 +3,16 @@ export const CVD_OFFICIAL_SITE = 'https://comunidadeviverdedolar.com/';
 export const GOOGLE_ADS_POLICY_URL = 'https://support.google.com/adspolicy/answer/6008942';
 
 export const CVD_META = {
-  title: 'Comunidade Viver de Dólar (CVD) Vale a Pena? Análise Completa, Preço e Como Funciona',
+  title: 'Comunidade Viver de Dólar (CVD) Vale a Pena? Análise 2026',
+  headline: 'Comunidade Viver de Dólar (CVD) Vale a Pena? Análise Completa, Preço e Como Funciona',
   description:
     'Análise independente da Comunidade Viver de Dólar (CVD) de Thiago Boeira: o que inclui, módulos, bônus, checkout na Kiwify, garantia de 7 dias e limites reais de ganhos em dólar.',
   productName: 'Comunidade Viver de Dólar (CVD)',
   producer: 'Thiago Boeira',
   platform: 'Kiwify',
-  updatedLabel: 'Análise Independente • Atualizado 2026',
+  updatedLabel: 'Análise Independente • Atualizado em 24/12/2026',
   datePublished: '2026-12-20',
-  dateModified: '2026-12-20',
+  dateModified: '2026-12-24',
 };
 
 export const CVD_IMAGES = {

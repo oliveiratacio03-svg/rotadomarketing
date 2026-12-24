@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://rotadomarketing.vercel.app/sitemap.xml

@@ -39,16 +39,24 @@ const structuredData = {
       ],
     },
     {
+      '@type': 'Organization',
+      '@id': `${SITE_BRAND.url}/#organization`,
+      name: SITE_BRAND.name,
+      url: `${SITE_BRAND.url}/`,
+      email: SITE_BRAND.editor.email,
+      founder: { '@type': 'Person', name: SITE_BRAND.editor.name },
+    },
+    {
       '@type': 'Article',
       '@id': `${pageUrl}#article`,
-      headline: CVD_META.title,
+      headline: CVD_META.headline,
       description: CVD_META.description,
       inLanguage: 'pt-BR',
       datePublished: CVD_META.datePublished,
       dateModified: CVD_META.dateModified,
       mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
-      author: { '@type': 'Organization', name: SITE_BRAND.name },
-      publisher: { '@type': 'Organization', name: SITE_BRAND.name },
+      author: { '@type': 'Person', name: SITE_BRAND.editor.name, url: `${SITE_BRAND.url}/sobre/` },
+      publisher: { '@id': `${SITE_BRAND.url}/#organization` },
       about: { '@id': `${pageUrl}#course` },
       citation: [CVD_OFFICIAL_SITE, GOOGLE_ADS_POLICY_URL],
     },
@@ -151,7 +159,37 @@ const structuredData = {
                 garantia legal de 7 dias e sem promessa de lucro garantido.
               </p>
 
-              <p class="mt-5 text-xs text-slate-400">
+              <p class="mt-4 text-xs text-slate-300">
+                Por <strong class="font-semibold text-white">{SITE_BRAND.editor.name}</strong> •
+                Atualizado em <time datetime={CVD_META.dateModified}>{SITE_BRAND.updatedDateLabel}</time> •{' '}
+                <a href="/sobre/" class="underline decoration-amber-400/50 underline-offset-2 hover:text-amber-300">
+                  Nossa metodologia
+                </a>
+              </p>
+
+              <!-- Caixa de veredito direto no topo -->
+              <div class="mt-6 rounded-2xl border border-amber-400/30 bg-[#0D1326]/90 p-4 text-xs leading-relaxed text-slate-200 sm:p-5 sm:text-sm">
+                <p class="font-display text-xs font-bold uppercase tracking-wider text-amber-300">
+                  Veredito rápido
+                </p>
+                <div class="mt-2.5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <p>
+                    <strong class="text-emerald-300">Vale a pena para:</strong> quem quer atuar
+                    como afiliado internacional com <strong>Google Ads</strong> e tem verba própria
+                    para testes.
+                  </p>
+                  <p>
+                    <strong class="text-rose-300">Não é para:</strong> quem não tem orçamento para
+                    anúncios ou busca lucro rápido sem estudar métricas.
+                  </p>
+                </div>
+                <p class="mt-3 border-t border-white/[0.08] pt-2.5 text-xs text-slate-300">
+                  <strong class="text-white">Preço:</strong> variável por lote (validar na Kiwify) •{' '}
+                  <strong class="text-white">Garantia:</strong> 7 dias legais (art. 49 do CDC).
+                </p>
+              </div>
+
+              <p class="mt-4 text-xs text-slate-400">
                 Análise editorial baseada nas informações públicas de{' '}
                 <a
                   href={CVD_OFFICIAL_SITE}
@@ -285,20 +323,26 @@ const structuredData = {
             </div>
           </div>
 
-          <!-- CTA #1: Após a Ficha Técnica -->
-          <div class="reveal mt-7 flex flex-col items-start justify-between gap-4 rounded-2xl border border-amber-400/25 bg-[#0D1326] px-6 py-5 sm:flex-row sm:items-center">
-            <p class="text-sm text-slate-300">
-              Quer conferir o valor vigente do lote atual e os termos diretamente na Kiwify?
+          <!-- Disclosure curto antes do 1º CTA + CTA #1 -->
+          <div class="reveal mt-7 space-y-2.5">
+            <p class="text-xs text-slate-400">
+              <strong class="text-slate-300">Aviso de transparência:</strong> o botão abaixo é um
+              link de afiliado. Podemos receber comissão se você comprar, sem custo extra para você.
             </p>
-            <a
-              href={CVD_AFFILIATE_URL}
-              target="_blank"
-              rel="nofollow sponsored noopener noreferrer"
-              class="cvd-btn inline-flex min-h-[46px] shrink-0 items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold"
-            >
-              <span>Ver oferta oficial na Kiwify</span>
-              <span aria-hidden="true">→</span>
-            </a>
+            <div class="flex flex-col items-start justify-between gap-4 rounded-2xl border border-amber-400/25 bg-[#0D1326] px-6 py-5 sm:flex-row sm:items-center">
+              <p class="text-sm text-slate-300">
+                Quer conferir o valor vigente do lote atual e os termos diretamente na Kiwify?
+              </p>
+              <a
+                href={CVD_AFFILIATE_URL}
+                target="_blank"
+                rel="sponsored nofollow noopener noreferrer"
+                class="cvd-btn inline-flex min-h-[46px] shrink-0 items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold"
+              >
+                <span>Ver oferta oficial na Kiwify</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -580,7 +624,7 @@ const structuredData = {
             <a
               href={CVD_AFFILIATE_URL}
               target="_blank"
-              rel="nofollow sponsored noopener noreferrer"
+              rel="sponsored nofollow noopener noreferrer"
               class="cvd-btn inline-flex min-h-[48px] w-full shrink-0 items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold sm:w-auto"
             >
               <span>Acessar checkout na Kiwify</span>
@@ -657,7 +701,7 @@ const structuredData = {
               <a
                 href={CVD_AFFILIATE_URL}
                 target="_blank"
-                rel="nofollow sponsored noopener noreferrer"
+                rel="sponsored nofollow noopener noreferrer"
                 class="cvd-btn inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl px-7 py-3.5 text-sm font-semibold sm:w-auto sm:text-base"
               >
                 <span>Conferir CVD no checkout oficial Kiwify</span>
