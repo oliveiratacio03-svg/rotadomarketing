@@ -5,9 +5,9 @@ export const SITE_BRAND = {
   description:
     'Portal editorial independente com análises técnicas, ficha completa, prós, contras e limites realistas dos principais cursos de marketing digital, YouTube e afiliados.',
   url: 'https://rotadomarketing.vercel.app',
-  updatedYear: '2026',
-  updatedDate: '2026-12-24',
-  updatedDateLabel: '24/12/2026',
+  updatedYear: '2027',
+  updatedDate: '2026-12-27',
+  updatedDateLabel: '27/12/2026',
   editor: {
     name: 'Tácio Oliveira',
     role: 'Editor Responsável',
@@ -59,7 +59,7 @@ export const REVIEWS_CATALOG: ReviewCatalogItem[] = [
     imageTitle: 'Comunidade Viver de Dólar (CVD) - Thiago Boeira',
     imageWidth: 768,
     imageHeight: 768,
-    updatedAt: '2026-12-20',
+    updatedAt: '2026-12-27',
   },
   {
     slug: 'youtube-sem-mimimi',
@@ -81,6 +81,6 @@ export const REVIEWS_CATALOG: ReviewCatalogItem[] = [
     imageTitle: 'Curso YouTube Sem Mimimi - Análise Completa',
     imageWidth: 300,
     imageHeight: 300,
-    updatedAt: '2026-12-20',
+    updatedAt: '2026-12-27',
   },
 ];

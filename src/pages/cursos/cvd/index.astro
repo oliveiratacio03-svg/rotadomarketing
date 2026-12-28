@@ -4,7 +4,6 @@ import CvdNavbar from '../../../components/cvd/CvdNavbar.astro';
 import CvdFooter from '../../../components/cvd/CvdFooter.astro';
 import CvdStickyCta from '../../../components/cvd/CvdStickyCta.astro';
 import CvdRoiCalculator from '../../../components/cvd/CvdRoiCalculator.astro';
-import CvdVideoTestimonials from '../../../components/cvd/CvdVideoTestimonials.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import RelatedReviews from '../../../components/RelatedReviews.astro';
 import {
@@ -16,7 +15,6 @@ import {
   CVD_META,
   CVD_MODULES,
   CVD_NOT_FIT,
-  CVD_OFFICIAL_SITE,
   CVD_QUICK_SUMMARY,
   CVD_REALISTIC_LIMITS,
   CVD_SPEC_SHEET,
@@ -58,7 +56,7 @@ const structuredData = {
       author: { '@type': 'Person', name: SITE_BRAND.editor.name, url: `${SITE_BRAND.url}/sobre/` },
       publisher: { '@id': `${SITE_BRAND.url}/#organization` },
       about: { '@id': `${pageUrl}#course` },
-      citation: [CVD_OFFICIAL_SITE, GOOGLE_ADS_POLICY_URL],
+      citation: [GOOGLE_ADS_POLICY_URL],
     },
     {
       '@type': 'Course',
@@ -190,16 +188,8 @@ const structuredData = {
               </div>
 
               <p class="mt-4 text-xs text-slate-400">
-                Análise editorial baseada nas informações públicas de{' '}
-                <a
-                  href={CVD_OFFICIAL_SITE}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="underline decoration-slate-600 underline-offset-2 hover:text-amber-300"
-                >
-                  comunidadeviverdedolar.com
-                </a>
-                , na plataforma Kiwify e no Código de Defesa do Consumidor.
+                Análise editorial baseada nas informações públicas da oferta, na plataforma Kiwify e
+                no Código de Defesa do Consumidor.
               </p>
             </div>
 
@@ -575,9 +565,6 @@ const structuredData = {
           </div>
         </div>
       </section>
-
-      <!-- Bloco 2: Depoimentos Reais de Alunos em Vídeo (Facade Leve) -->
-      <CvdVideoTestimonials />
 
       <!-- Preço, Checkout Kiwify e Regras de Reembolso + CTA #2 -->
       <section id="precos" class="scroll-mt-20 border-b border-white/[0.08] py-16 sm:py-24">
