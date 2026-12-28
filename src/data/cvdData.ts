@@ -81,9 +81,9 @@ export const CVD_QUICK_SUMMARY: { title: string; detail: string }[] = [
       'A comercialização ocorre pela Kiwify, com direito legal de arrependimento de 7 dias (art. 49 do CDC). Confirme eventuais prazos estendidos no checkout.',
   },
   {
-    title: 'Preço vigente',
+    title: 'Preço e acesso',
     detail:
-      'O valor varia conforme o lote, modalidade de acesso e campanhas sazonais. Consulte sempre o preço oficial exibido no checkout da Kiwify no dia da inscrição.',
+      'R$ 2.497,00 à vista ou em até 12x de R$ 258,25 no checkout oficial da Kiwify, com acesso de 12 meses à comunidade e às aulas.',
   },
 ];
 
@@ -98,7 +98,8 @@ export const CVD_SPEC_SHEET: CvdSpecRow[] = [
   { field: 'Categoria', value: 'Marketing de afiliados internacional e tráfego pago (Google Ads)' },
   { field: 'Formato', value: 'Aulas gravadas + comunidade de suporte + materiais complementares' },
   { field: 'Plataforma de checkout', value: 'Kiwify (acesso automatizado após confirmação do pagamento)' },
-  { field: 'Preço e parcelamento', value: 'Variável por turma/lote promocional — validar valor atual no checkout oficial da Kiwify' },
+  { field: 'Preço e parcelamento', value: 'R$ 2.497,00 à vista ou em até 12x de R$ 258,25' },
+  { field: 'Período de acesso', value: '12 meses' },
   { field: 'Garantia', value: 'Direito legal de arrependimento de 7 dias pela Kiwify (art. 49 do CDC)' },
   { field: 'Requisito adicional', value: 'Capital próprio para investir em anúncios no Google Ads e estudo contínuo' },
 ];
@@ -288,7 +289,7 @@ export const CVD_FAQ: CvdFaqItem[] = [
   {
     question: 'Qual é o preço oficial da Comunidade Viver de Dólar?',
     answer:
-      'O valor e as condições de parcelamento da CVD variam conforme o lote, campanhas promocionais e modalidade de acesso vigente. Para evitar informações desatualizadas, o preço válido é sempre o exibido diretamente no checkout oficial da Kiwify.',
+      'O investimento oficial da Comunidade Viver de Dólar (CVD) é de R$ 2.497,00 à vista ou em até 12x de R$ 258,25, com acesso de 12 meses e pagamento processado pelo checkout oficial da Kiwify.',
   },
   {
     question: 'Preciso investir em anúncios além do valor do curso?',
